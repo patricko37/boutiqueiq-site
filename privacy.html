@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    DRAFT: needs a lawyer's read. This is drafting for the owner's and a lawyer's review, not legal advice.
+
+    Written 30 November 2026 from the code at eb2836c3 (docs/store/app-privacy.md maps each statement
+    to the code). Entity and address supplied by the owner on 30 November 2026
+    (BoutiqueIQ LLC, 10 Hendrie Drive, Old Greenwich, CT 06870). Effective date December 1, 2026 (owner, 30 November 2026). No bracketed fill-ins remain.
+    Retention periods, processing regions and the PostHog and Sentry IP settings were verified from
+    each vendor's own pages and supplied by the coordinator on 30 November 2026: PostHog events one
+    year (free plan), Sentry up to 90 days, Supabase Pro logs 7 days and daily backups 7 days;
+    Supabase AWS us-east-1, PostHog US Cloud, Sentry US (ingest.us.sentry.io). Resend's and Expo's
+    regions were not part of that check, so the page names no region for them.
+
+    Statements that are true only once planned work ships (remove or change them if it does not):
+      - The mail provider (Resend): true once custom SMTP is set (plan HO5); until then Supabase sends.
+      - Expo: true once over-the-air updates are configured (plan BD4); app.json has no updates block today.
+    Built since: the Declared Age Range check behind "In some US states the App Store shares an age
+    range with apps ..." (the second paragraph under "Who the app is for"; src/features/age).
+    Owner decisions, confirmed 30 November 2026:
+      - The subscription ledger outlives deletion (D-9) and this policy names it.
+      - The export includes the subscription record: the entitlements row (already exported) and a
+        top-level `subscriptions` list (period, active, expires_at, signed_at, updated_at per record)
+        from the ledger rows naming the account (D-17). That export-data change is written but not
+        deployed; until it is, "Download my data" leaves the list out. Do not publish this page
+        before that function is deployed.
+      - Crash reports carry no account id (built: src/services/crash-scrub.ts:44).
+    Added 2026-11-30 (launch-speech-1, for the owner to approve): "Answering out loud" under
+    "Checking your written answers", for spoken answers in 1.0 (D-3 reversed): audio processed on the
+    phone, never saved or sent; the transcript kept as the answer.
+    The two lines quoted under "Checking your written answers" must stay word for word the consent
+    sheet's (content/microcopy/en.yaml:105-106); change both together.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BoutiqueIQ privacy policy</title>
+  <meta name="description" content="What BoutiqueIQ collects, why, who helps us run it, and how to download or delete your data.">
+  <link rel="canonical" href="https://appboutiqueiq.com/privacy.html">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1D3A">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F2EA">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:site_name" content="BoutiqueIQ">
+  <meta property="og:image" content="https://appboutiqueiq.com/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/Fraunces_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/InstrumentSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="top-wrap">
+    <header class="top">
+      <a class="wordmark" href="./">BoutiqueIQ</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="./">Home</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <details class="menu">
+        <summary aria-label="Menu">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="menu-open" d="M3 7h14M3 13h14"/><path class="menu-close" d="M5 5l10 10M15 5L5 15"/></svg>
+        </summary>
+        <nav aria-label="Primary, compact">
+          <a href="./">Home</a>
+          <a href="privacy.html" aria-current="page">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="support.html">Support</a>
+        </nav>
+      </details>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="legal" aria-labelledby="page-title">
+      <div class="legal-head">
+        <h1 id="page-title">Privacy policy</h1>
+        <p>Effective December 1, 2026. This policy covers the BoutiqueIQ iPhone app and this website. "We" means BoutiqueIQ LLC, 10 Hendrie Drive, Old Greenwich, CT 06870. Write to <a href="mailto:support@appboutiqueiq.com">support@appboutiqueiq.com</a> with any question.</p>
+      </div>
+
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#short">The short version</a></li>
+          <li><a href="#age">Who the app is for</a></li>
+          <li><a href="#collect">What we collect and why</a></li>
+          <li><a href="#checking">Checking your written answers</a></li>
+          <li><a href="#purchases">Subscriptions and purchases</a></li>
+          <li><a href="#usage">Usage statistics and crash reports</a></li>
+          <li><a href="#providers">Who helps us run it</a></li>
+          <li><a href="#keep">How long we keep it</a></li>
+          <li><a href="#delete">Downloading and deleting your data</a></li>
+          <li><a href="#choices">Your choices</a></li>
+          <li><a href="#website">This website</a></li>
+          <li><a href="#rights">Your rights, security and changes</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="short">The short version</h2>
+      <ul>
+        <li>You can use the app without an account. Your progress then stays on your phone.</li>
+        <li>With an account, we keep your email address and your progress, answers and stories so they follow you to another phone.</li>
+        <li>If you agree, the text of a written answer is sent to Anthropic's Claude to check it. Your name and email are not sent with it.</li>
+        <li>We collect usage statistics and crash reports to fix and improve the app. You can turn usage statistics off in Settings. Crash reports carry no account.</li>
+        <li>We do not sell your data, show ads, or track you across other companies' apps or websites.</li>
+        <li>Settings has Download my data and Delete account.</li>
+      </ul>
+
+      <h2 id="age">Who the app is for</h2>
+      <p>BoutiqueIQ is for people <strong>18 and over</strong>. It is not directed to anyone under 18, and we do not knowingly collect personal information from anyone under 18. If we learn that an account belongs to someone under 18, we delete it and its data. If you believe a minor has given us information, write to us.</p>
+      <p>In some US states the App Store shares an age range with apps. Where it does, the app uses it only on your phone to decide whether the app can be used. We do not store it on our servers or share it with anyone.</p>
+
+      <h2 id="collect">What we collect and why</h2>
+      <h3>If you use the app without an account</h3>
+      <p>Your lessons, answers, stories and settings are stored on your phone and do not leave it, except for the usage statistics and crash reports described below.</p>
+      <h3>If you make an account</h3>
+      <p>You sign in with your email address and a six-digit code we email you. To run your account we keep:</p>
+      <ul>
+        <li><strong>Your email address</strong> and an account number we assign.</li>
+        <li><strong>Your onboarding answers</strong>: graduating class year, the kind of firm and group you are aiming for, and your starting background.</li>
+        <li><strong>Your study record</strong>: each answer you give (the choice or number, and the text of written answers), whether it was right, how long it took, the lessons and reviews you finished, what you have mastered and when it is due for review, your readiness by day, your streak, the recruiting deadlines you follow and the titles of any you add yourself.</li>
+        <li><strong>Your story bank</strong>: the text of the stories you write.</li>
+        <li><strong>Your choices</strong>: whether you agreed to have answers checked, and when.</li>
+        <li><strong>Your subscription record</strong> (see below) and how many answers were checked each day, so we can apply the daily limit.</li>
+      </ul>
+      <p>We use this to provide the app: to sync your progress, schedule your reviews, work out your readiness, apply your subscription and keep the service secure. We do not use it for advertising.</p>
+      <p>Reminders are scheduled on your phone. We do not use push notifications.</p>
+
+      <h2 id="checking">Checking your written answers</h2>
+      <p>Some questions ask for a written answer. If you are signed in and subscribed, the app can have Claude, an AI model made by Anthropic, tick which parts of the model answer you covered. It asks first, and you can change your answer any time in Settings under "Have Claude check my answers". The request to you says:</p>
+      <p class="quote-block">We send Anthropic the question and the text of your answer.<br>We don’t send your name or email with it.</p>
+      <p>Each check sends Anthropic the question as you saw it, the marking guide and model answer for it, and your text. Our server function that sends it does not keep your text or the result; the answer and your ticks are saved with your study record like any other answer. Anthropic's commercial terms say it may not train its models on this content, and it deletes API inputs and outputs within 30 days by default, with the exceptions listed in <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</p>
+      <p>The check is automated and can be wrong. Every tick is yours to change.</p>
+      <p id="speaking"><strong>Answering out loud.</strong> If you allow the microphone, the app listens while you answer and your iPhone turns your words into text on the phone itself. The audio is never saved, and never sent to us, to Anthropic or to anyone else; only the text is kept, as your answer, and it is sent for checking only as described above. You can turn spoken answers off in Settings under "Spoken answers", or turn off the microphone for BoutiqueIQ in the iPhone Settings app.</p>
+
+      <h2 id="purchases">Subscriptions and purchases</h2>
+      <p>Apple sells the subscription and takes payment. We never see your card or billing details. When you subscribe, start a trial or restore a purchase while signed in, the app attaches your account number to the purchase and sends us Apple's signed record of it: the subscription's transaction number, the product, its dates, whether it is a trial, and whether it was a test purchase. We keep that on your account to decide whether you have access.</p>
+      <p>We also keep a separate record of each subscription's latest status from Apple (its transaction number, dates, a trial or paid flag, and whether it is active). It holds your account number only while your account exists. <strong>This record is kept after you delete your account</strong>, without your account number, so that a refunded purchase cannot be claimed again by a new account. It contains no email address or other contact information.</p>
+
+      <h2 id="usage">Usage statistics and crash reports</h2>
+      <p><strong>Usage statistics</strong> (PostHog): finishing onboarding (with your class year) and the placement check, which lessons, reviews and mock interviews you start and finish, which questions you answer, whether answers were right and how long they took, streak and readiness changes, when the subscription screen is opened and from where, trials started, purchases restored or failed, sign-in, your answer-checking choice and account deletion. Each event carries the app's version and your device's type, model, iOS version, language, time zone and screen size. We never send what you type. Before you sign in, the events carry a random number for this install; after you sign in, they also carry your account number, never your email. Usage statistics are on unless you turn off "Share usage data" in Settings; that choice stays on this phone through sign-out and deletion.</p>
+      <p><strong>Crash reports</strong> (Sentry): what failed, where in the code, and your device's model and iOS version and the app's version. They carry no account number or email, and the app removes the text of an error if it could contain anything you typed.</p>
+      <p>Our service providers also receive the internet (IP) address your phone connects from, as any server does. PostHog and Sentry are set to discard it rather than store it. We do not use it to locate you.</p>
+
+      <h2 id="providers">Who helps us run it</h2>
+      <p>These companies process data for us under their own terms and security, only to provide their service. We do not sell or rent personal information, and we do not share it for advertising.</p>
+      <table>
+        <thead><tr><th scope="col">Provider</th><th scope="col">What it does</th><th scope="col">What it receives</th></tr></thead>
+        <tbody>
+          <tr><td>Supabase</td><td>Our database, sign-in and server functions</td><td>Your account and everything synced to it; request logs with IP addresses</td></tr>
+          <tr><td>Anthropic</td><td>Checks written answers, if you agree</td><td>The question, marking guide, model answer and your text; no name or email</td></tr>
+          <tr><td>Resend</td><td>Sends the sign-in email</td><td>Your email address and the code</td></tr>
+          <tr><td>PostHog</td><td>Usage statistics</td><td>The events above and your account number after sign-in; set to discard the IP address</td></tr>
+          <tr><td>Sentry</td><td>Crash reports</td><td>The crash reports above; set not to store the IP address</td></tr>
+          <tr><td>Expo</td><td>Delivers app updates</td><td>Update requests from the app and their IP address</td></tr>
+          <tr><td>Apple</td><td>The App Store, payment, refunds, Ask to Buy</td><td>Your purchases, under Apple's own privacy policy</td></tr>
+        </tbody>
+      </table>
+      <p>Supabase runs our database, sign-in and server functions in the United States (Amazon Web Services, us-east-1). PostHog and Sentry keep our data in their United States regions. Anthropic is a company based in the United States. Apple handles purchases as its own privacy policy describes. We may also disclose information if the law requires it, to protect people's safety, or as part of a sale or reorganisation of our business, in which case this policy continues to apply to it.</p>
+
+      <h2 id="keep">How long we keep it</h2>
+      <ul>
+        <li><strong>Your account and study record</strong>: until you delete your account. Our database is backed up daily and backups are kept for 7 days, so deleted data can remain in a backup for up to 7 days after deletion.</li>
+        <li><strong>The subscription status record</strong>: kept after deletion, without your account number, as described above.</li>
+        <li><strong>Answers sent for checking</strong>: deleted by Anthropic within 30 days, with the exceptions above.</li>
+        <li><strong>Usage statistics</strong>: up to one year. After you sign in, PostHog groups your events under your account number, and that record is kept until we delete it. Usage statistics are not deleted when you delete your account; write to us and we will delete the ones tied to your account number.</li>
+        <li><strong>Crash reports</strong>: up to 90 days.</li>
+        <li><strong>Server and sign-in logs</strong>: 7 days.</li>
+        <li><strong>Emails you send us</strong>: as long as we need them to answer you and keep a record.</li>
+      </ul>
+
+      <h2 id="delete">Downloading and deleting your data</h2>
+      <p><strong>Download my data</strong> (Profile, Settings) gives you one file with your account number, your email address, and your onboarding answers, study record, story bank, consent choices, the subscription record on your account, and a list of the subscription status records that name your account, each with whether it is a trial or paid, whether it is active, when it expires, when Apple signed it and when we last updated it.</p>
+      <p><strong>Delete account</strong> (Profile, Settings) deletes your account at once. Your email address, onboarding answers, study record, stories, choices, the subscription record on your account and your daily check counts are removed from our database, and the app removes them from your phone. What is not removed straight away: database backups (up to 7 days), answers Anthropic is still holding (up to 30 days), server and sign-in logs (7 days), the subscription status record without your account number, usage statistics and crash reports. Deleting your account does not cancel an App Store subscription: cancel it in the iPhone Settings app, under your name, then Subscriptions.</p>
+      <p>If you cannot sign in, email us from the address on the account and we will delete it. <strong>Erase this phone's progress</strong> (Settings, when signed out) clears what is stored on the phone only.</p>
+
+      <h2 id="choices">Your choices</h2>
+      <ul>
+        <li><strong>Have Claude check my answers</strong> (Settings): off means nothing you write is sent to Anthropic; you tick your own answers.</li>
+        <li><strong>Share usage data</strong> (Settings): off means no usage statistics leave this phone.</li>
+        <li><strong>Reminders</strong> (Profile) and iPhone notification settings.</li>
+        <li>Using the app without an account keeps your study record on your phone.</li>
+      </ul>
+
+      <h2 id="website">This website</h2>
+      <p>This website sets no cookies, runs no analytics and loads nothing from other companies: its fonts, images and code come from this site alone. It is hosted on GitHub Pages, which receives your IP address when you open a page, as any web host does.</p>
+
+      <h2 id="rights">Your rights, security and changes</h2>
+      <p>Depending on where you live, you may have the right to ask what we hold about you, to get a copy, to correct it or to delete it. Download my data and Delete account do most of this in the app; for anything else, write to us from your account's address and we will answer within the time the law allows.</p>
+      <p>Each account's rows can be read only by that account's own sign-in, the key for the answer checker exists only on our server, and the app talks to our servers over encrypted connections. No system is perfectly secure; if a breach affects your information, we will tell you as the law requires.</p>
+      <p>If we change this policy, we will update the date at the top and, for a change that matters, tell you in the app before it applies.</p>
+      <p>Questions: <a href="mailto:support@appboutiqueiq.com">support@appboutiqueiq.com</a>, or write to BoutiqueIQ LLC, 10 Hendrie Drive, Old Greenwich, CT 06870.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <a class="wordmark" href="./">BoutiqueIQ</a>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+        <a href="mailto:support@appboutiqueiq.com">support@appboutiqueiq.com</a>
+      </nav>
+      <p class="fine">&copy; 2026 BoutiqueIQ LLC, 10 Hendrie Drive, Old Greenwich, CT 06870. Not affiliated with any bank or firm named in the app.</p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

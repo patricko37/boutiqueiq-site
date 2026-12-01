@@ -2,322 +2,275 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BoutiqueIQ</title>
-  <meta name="description" content="Four minutes a day from freshman fall to first-round-ready. Investment banking interview prep built around your recruiting dates, not a streak.">
-  <meta property="og:title" content="BoutiqueIQ">
-  <meta property="og:description" content="Four minutes a day from freshman fall to first-round-ready.">
-  <meta property="og:url" content="https://patricko37.github.io/boutiqueiq-site/">
-  <meta property="og:image" content="https://patricko37.github.io/boutiqueiq-site/og.png">
+  <!--
+    Home page. Every claim must match docs/store/listing.md (it wins over PRODUCT.md where they
+    differ; the spoken-answer wording follows launch-speech-1's listing). Screens in img/ are real
+    captures rebuilt by `pnpm site:assets`. The App Store state is one constant in main.js
+    (APP_STORE_URL); the smart banner below stays commented out until the app is live
+    (site/README.md, "Launch day").
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BoutiqueIQ: investment banking interview prep for iPhone</title>
+  <meta name="description" content="Short daily lessons on iPhone for investment banking interviews: accounting, valuation and DCF, M&amp;A, LBOs and markets. Answer out loud, check it against a rubric a person wrote. For college students 18 and over.">
+  <link rel="canonical" href="https://appboutiqueiq.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BoutiqueIQ">
+  <meta property="og:url" content="https://appboutiqueiq.com/">
+  <meta property="og:title" content="BoutiqueIQ: investment banking interview prep, ten minutes a day">
+  <meta property="og:description" content="Short daily lessons on iPhone for college students going after investment banking, measured against the deadlines they face.">
+  <meta property="og:image" content="https://appboutiqueiq.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BoutiqueIQ: investment banking interview prep, ten minutes a day, beside the app's Today screen.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="BoutiqueIQ">
-  <meta name="twitter:description" content="Four minutes a day from freshman fall to first-round-ready.">
-  <meta name="twitter:image" content="https://patricko37.github.io/boutiqueiq-site/og.png">
-  <link rel="canonical" href="https://patricko37.github.io/boutiqueiq-site/">
-  <meta name="theme-color" content="#0F1D3A">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1D3A">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F2EA">
+  <meta name="color-scheme" content="dark light">
+  <!-- Launch day: uncomment. <meta name="apple-itunes-app" content="app-id=6841141171"> -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/Fraunces_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/InstrumentSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" imagesrcset="img/home-360.avif 360w, img/home-540.avif 540w, img/home-720.avif 720w" imagesizes="(max-width: 720px) 240px, 344px" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BoutiqueIQ",
+    "operatingSystem": "iOS",
+    "applicationCategory": "EducationalApplication",
+    "url": "https://appboutiqueiq.com/",
+    "publisher": { "@type": "Organization", "name": "BoutiqueIQ LLC" },
+    "offers": { "@type": "Offer", "price": "14.99", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="top-wrap">
-  <header class="top">
-    <a class="wordmark" href="#">BoutiqueIQ</a>
-    <nav class="top-nav" aria-label="Primary">
-      <a href="#lesson">How a lesson goes</a>
-      <a href="#curriculum">Curriculum</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">Common questions</a>
-    </nav>
-    <a class="button button-small" href="#get">Request an invite</a>
-    <details class="menu">
-      <summary aria-label="Menu">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="menu-open" d="M3 6h14M3 14h14"/><path class="menu-close" d="M5 5l10 10M15 5L5 15"/></svg>
-      </summary>
-      <nav aria-label="Primary, compact">
-        <a href="#lesson">How a lesson goes</a>
-        <a href="#curriculum">Curriculum</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">Common questions</a>
+    <header class="top">
+      <a class="wordmark" href="./">BoutiqueIQ</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="#try">Answer one</a>
+        <a href="#session">How it works</a>
+        <a href="#covers">What it covers</a>
+        <a href="#price">Price</a>
+        <a href="#questions">Questions</a>
       </nav>
-    </details>
-  </header>
+      <details class="menu">
+        <summary aria-label="Menu">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="menu-open" d="M3 7h14M3 13h14"/><path class="menu-close" d="M5 5l10 10M15 5L5 15"/></svg>
+        </summary>
+        <nav aria-label="Primary, compact">
+          <a href="#try">Answer one</a>
+          <a href="#session">How it works</a>
+          <a href="#covers">What it covers</a>
+          <a href="#price">Price</a>
+          <a href="#questions">Questions</a>
+          <a href="support.html">Support</a>
+        </nav>
+      </details>
+    </header>
   </div>
 
   <main id="main">
 
-
-    <section class="hero">
-      <h1>Four minutes a day, from freshman fall to <span class="nowrap">first-round-ready.</span></h1>
-      <div class="hero-row">
-        <p class="lede">BoutiqueIQ is a daily lesson for investment banking interviews. It starts before you know what EBITDA stands for, and it tracks the one thing that matters: how ready you are, measured against the dates you actually face.</p>
-        <div class="hero-actions">
-          <a class="button" href="#get">Request an invite</a>
-          <a class="text-link" href="#lesson">See a lesson first</a>
-          <p class="fine">Coming to the App Store soon. Two weeks free, then one monthly plan. iPhone first.</p>
-        </div>
-      </div>
-
-      <figure class="pace" aria-label="Readiness pace line: 62 today, Evercore closes 20 February, first-round ready 14 March">
-        <div class="pace-track">
-          <span class="pace-fill"></span>
-          <span class="pace-mark pace-today"></span>
-          <span class="pace-mark pace-close" style="left: 83%"></span>
-          <span class="pace-mark pace-ready"></span>
-        </div>
-        <div class="pace-label pace-label-close" style="left: 83%">
-          <span class="pace-t">20 Feb</span>
-          <span class="pace-s">Evercore closes</span>
-        </div>
-        <div class="pace-labels">
-          <div class="pace-label pace-label-today">
-            <span class="pace-n">62</span>
-            <span class="pace-t">Today</span>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Investment banking interview prep, ten minutes a day.</h1>
+          <p class="lede">Daily iPhone lessons for college students, from the three statements to LBOs, measured against your recruiting deadlines.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#try" data-try-link>Try a question first</a>
+            <p class="store" data-app-store>Coming to the App Store</p>
           </div>
-          <div class="pace-label pace-label-ready">
-            <span class="pace-n">80</span>
-            <span class="pace-t">14 Mar</span>
-            <span class="pace-s">first-round ready</span>
-          </div>
+          <p class="fine">For iPhone. For students 18 and over.</p>
+          <figure class="pace">
+            <div class="pace-track" aria-hidden="true"><span class="pace-fill"></span><span class="pace-mark pace-today"></span><span class="pace-mark pace-close"></span><span class="pace-mark pace-ready"></span></div>
+            <div class="pace-labels" aria-hidden="true"><span><b class="num">62</b> today</span><span class="pace-close-label">Evercore closes 20 Feb</span><span>Ready 14 Mar</span></div>
+            <figcaption class="fine"><span class="visually-hidden">An example pace line: readiness 62 today, Evercore closes on 20 February, ready on 14 March. </span>An example: 22 days short. Reviewing on more days closes it.</figcaption>
+          </figure>
         </div>
-        <figcaption class="pace-gap">At one lesson a day you are <strong>22 days short</strong>. Two a day closes it.</figcaption>
-      </figure>
-      <div class="total-rule" aria-hidden="true"></div>
-    </section>
-
-    <section class="band" id="why">
-      <div class="band-grid">
-        <p class="band-big">The first applications that matter open in the fall of sophomore year, about a year after you arrive on campus. Most people start preparing the month before.</p>
-        <div class="band-side">
-          <p>The technical material is not hard. There is just a lot of it, and it has to be fluent out loud under pressure. That takes months of small sessions, not a weekend with a 400-question guide.</p>
+        <div class="device">
+          <picture><source type="image/avif" srcset="img/home-360.avif 360w, img/home-540.avif 540w, img/home-720.avif 720w" sizes="(max-width: 720px) 240px, 344px"><source type="image/webp" srcset="img/home-360.webp 360w, img/home-540.webp 540w, img/home-720.webp 720w" sizes="(max-width: 720px) 240px, 344px"><img src="img/home-720.jpg" width="720" height="1564" alt="The BoutiqueIQ Today screen: readiness 62, first-round ready, a 12-day streak, the current unit Accounting at 71 with 6 of 28 lessons done, and the next lesson, 12 minutes." fetchpriority="high" decoding="async"></picture>
         </div>
       </div>
     </section>
 
-    <section class="readiness" id="readiness">
-      <div class="inner readiness-grid">
-      <div class="phone" aria-label="The BoutiqueIQ home screen" role="img">
-        <div class="phone-screen">
-          <div class="ph-row ph-meta"><span>Tuesday 3 November</span><span>Class of 2029</span></div>
-          <div class="ph-readiness">
-            <span class="ph-score">62</span>
-            <span class="ph-score-labels">
-              <span class="ph-label">first-round ready</span>
-              <span class="ph-streak"><svg aria-hidden="true" width="12" height="14" viewBox="0 0 14 16" fill="#D9B86A"><path d="M7 1c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 1-3s0 2 1.5 2C6 6 5 4 7 1z"/></svg>12-day streak</span>
-            </span>
-          </div>
-          <p class="ph-forecast">At your pace you'll be ready on <strong>March 14</strong>. Evercore closes on <strong class="ph-short">February 20</strong>. That's 22 days short. Two lessons a day closes the gap.</p>
-          <div class="ph-cta">
-            <span><strong>Start today's lesson</strong><small>Walk depreciation through the statements</small></span>
-            <span class="ph-num">4 min</span>
-          </div>
-          <div class="ph-review"><span>Review 6 items you're about to forget</span><span class="ph-brass">2 min</span></div>
-          <div class="ph-units">
-            <div class="ph-unit"><span class="ph-n">1</span><span>Story and fit</span><span class="ph-num">88</span></div>
-            <div class="ph-unit is-current"><span class="ph-n ph-brass">3</span><span>Accounting</span><span class="ph-num">61</span></div>
-            <div class="ph-unit"><span class="ph-n">4</span><span>Enterprise and equity value</span><span class="ph-num">34</span></div>
-            <div class="ph-unit is-locked"><span class="ph-n">5</span><span>Valuation and DCF</span><span class="ph-small">locked</span></div>
-          </div>
-          <div class="ph-deadline"><span>Next deadline</span><span>Evercore first round, <strong class="ph-short">20 Feb</strong></span></div>
-          <div class="ph-tabs"><span class="is-on">Today</span><span>Review</span><span>Deadlines</span><span>Profile</span></div>
+    <section class="try band" id="try" aria-labelledby="try-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="try-title">Answer one</h2>
+          <p>Most technical interviews ask this early. Say your answer out loud, then compare it with the model answer and the rubric a person wrote for it.</p>
         </div>
-      </div>
-        <div class="section-head readiness-copy">
-          <h2>One number, measured against your dates</h2>
-          <p>Readiness is a score from 0 to 100 for each unit and for the whole interview. It goes up when you answer correctly from memory and drifts down when you leave material unreviewed, the same way your actual recall does.</p>
-          <p>Put in the firms you are targeting and the app projects when you will cross the line at your current pace. If the forecast lands after the deadline, it tells you how many more minutes a day would close the gap. That is the entire motivational system.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="lesson" id="lesson">
-      <div class="section-head">
-        <h2>How a lesson goes</h2>
-        <p>Every lesson is retrieval first. You answer before you are taught, because that is how the material sticks and how the interview works.</p>
-      </div>
-
-      <div class="lesson-grid">
-        <ol class="steps">
-          <li>
-            <h3>You answer from memory</h3>
-            <p>Three to five minutes of real interview questions. Multiple choice, short math, and ordering the statements. Nothing is dressed up as a game.</p>
-          </li>
-          <li>
-            <h3>A wrong answer gets a reason, not a penalty</h3>
-            <p>The explanation names the exact step you skipped, in the words an interviewer would use. Then you move on.</p>
-          </li>
-          <li>
-            <h3>You say it out loud</h3>
-            <p>Once a unit is solid, you record a 60 to 90 second "walk me through" answer and get it back graded line by line.</p>
-          </li>
-          <li>
-            <h3>You review what you are about to forget</h3>
-            <p>Spaced review brings each idea back just before it fades. Two minutes a day keeps a backlog from ever forming.</p>
-          </li>
-        </ol>
-
-        <div class="phone phone-lesson" role="img" aria-label="A lesson screen showing a graded answer">
-          <div class="phone-screen">
-            <div class="ph-progress">
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#A9B4CC" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg>
-              <span class="ph-bar"><span style="width:42%"></span></span>
-              <span class="ph-count">5 of 12</span>
+        <div class="try-grid">
+          <div class="try-q">
+            <p class="try-meta">An example from Unit 5, Valuation and DCF</p>
+            <blockquote><p>&ldquo;Walk me through a DCF.&rdquo;</p></blockquote>
+            <p class="fine">Take about 90 seconds.</p>
+            <button class="button button-quiet" type="button" hidden data-try-toggle aria-expanded="true" aria-controls="try-answer">Show the model answer</button>
+          </div>
+          <div id="try-answer">
+            <div class="model">
+              <h3>The model answer</h3>
+              <p>A DCF values a company on the cash it will generate, discounted for time and risk.</p>
+              <p>First I project unlevered free cash flow for five to ten years: EBIT, less taxes on it, plus D&amp;A, less CapEx and the increase in working capital. It&rsquo;s before interest, so it belongs to lenders and shareholders together and doesn&rsquo;t move with how the company is financed.</p>
+              <p>Second, the discount rate: WACC, because it blends what both groups require, with the cost of equity from CAPM and the after-tax cost of debt at market-value weights.</p>
+              <p>Third, terminal value for every year after the forecast, either final-year cash flow grown once and divided by WACC minus a long-run growth rate, or final-year EBITDA times a multiple from trading comps.</p>
+              <p>Then I discount the forecast years and the terminal value back to today and add them up, which gives implied enterprise value. Say that&rsquo;s <span class="num">$1</span> billion, most of it from terminal value, which is normal.</p>
+              <p>I bridge to equity value by subtracting net debt and other claims like preferred, say <span class="num">$200</span> million, for <span class="num">$800</span> million, divide by 40 million diluted shares and get <span class="num">$20</span> a share, against <span class="num">$16</span> today.</p>
+              <p>Last, I sensitize it to WACC and terminal growth or the multiple, so the answer is a range, not a point.</p>
             </div>
-            <h4 class="ph-q">Depreciation rises by $100 and the tax rate is 25%. What happens to net income?</h4>
-            <div class="ph-choices">
-              <span class="ph-choice is-wrong"><span>Down $100</span><span>your answer</span></span>
-              <span class="ph-choice is-right"><span>Down $75</span><span>correct</span></span>
-              <span class="ph-choice"><span>Down $25</span></span>
-              <span class="ph-choice"><span>Unchanged</span></span>
+            <div class="rubric">
+              <h3>What the interviewer listens for</h3>
+              <ol>
+                <li style="--i:0"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><span class="crit">Projects unlevered free cash flow for 5 to 10 years, built as taxed EBIT plus D&amp;A less CapEx and the increase in working capital</span><span class="weight" aria-label="2 points">2</span><span class="quote">&ldquo;First I project unlevered free cash flow for five to ten years: EBIT, less taxes on it, plus D&amp;A, less CapEx and the increase in working capital.&rdquo;</span></li>
+                <li style="--i:1"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><span class="crit">Discounts at WACC and says why, because unlevered cash flow belongs to lenders and shareholders together</span><span class="weight" aria-label="2 points">2</span><span class="quote">&ldquo;Second, the discount rate: WACC, because it blends what both groups require&rdquo;</span></li>
+                <li style="--i:2"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><span class="crit">Adds a terminal value by perpetuity growth or an exit multiple and discounts it back with the forecast years</span><span class="weight" aria-label="3 points">3</span><span class="quote">&ldquo;Third, terminal value for every year after the forecast &hellip; Then I discount the forecast years and the terminal value back to today&rdquo;</span></li>
+                <li style="--i:3"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><span class="crit">Says the present values sum to enterprise value, then bridges to equity value before dividing by diluted shares</span><span class="weight" aria-label="3 points">3</span><span class="quote">&ldquo;&hellip; which gives implied enterprise value. &hellip; I bridge to equity value by subtracting net debt and other claims &hellip; divide by 40 million diluted shares&rdquo;</span></li>
+                <li style="--i:4"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><span class="crit">Compares the implied price with today&rsquo;s and sensitizes WACC and terminal growth or the multiple</span><span class="weight" aria-label="1 point">1</span><span class="quote">&ldquo;&hellip; against <span class="num">$16</span> today. Last, I sensitize it to WACC and terminal growth or the multiple&rdquo;</span></li>
+              </ol>
+              <p class="total"><span class="fine">Every line, ticked against the model answer</span><b>11 of 11</b></p>
             </div>
-            <div class="ph-explain">
-              <strong>You skipped the tax shield.</strong>
-              <p>Depreciation is an expense, so pre-tax income falls by $100. But taxes fall too: 25% of $100 is $25. Net income drops by only $75. Interviewers listen for that $25.</p>
-              <span class="ph-brass">Then why does cash go up?</span>
-            </div>
-            <div class="ph-gotit">Got it</div>
           </div>
         </div>
+        <p class="fine try-note note-closed">An example rubric. Nothing you say here is heard or graded.</p>
+        <p class="fine try-note note-open">An example, ticked in advance against the model answer. Nothing you say here is heard or graded. In the app you tick your own answer against the rubric or, if you agree, Claude ticks it and every tick stays yours to change.</p>
+        <p class="visually-hidden" role="status" data-try-status></p>
       </div>
     </section>
 
-    <section class="speak" id="speak">
-      <div class="speak-grid">
-        <div class="section-head speak-copy">
-          <h2>Graded the way an interviewer listens</h2>
-          <p>Interviews are spoken, so your phone transcribes the recording and the transcript is graded line by line against a rubric a person wrote. You see which lines you hit, which you skipped, and the one sentence that would have fixed it.</p>
+    <section id="session" aria-labelledby="session-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="session-title">How a session goes</h2>
+          <p>About six minutes of real interview questions: multiple choice, short math, ordering the statements, and answers you say out loud or type.</p>
         </div>
-        <figure class="rubric" aria-label="A graded spoken answer">
-          <div class="rubric-head">
-            <h3>Walk me through a DCF</h3>
-            <span class="rubric-time">1 min 12 s</span>
-          </div>
-          <ol>
-            <li><span class="mark mark-hit"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Project unlevered free cash flow for five years</span></li>
-            <li><span class="mark mark-hit"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Discount each year at the weighted average cost of capital</span></li>
-            <li><span class="mark mark-hit"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Terminal value by perpetuity growth or an exit multiple</span></li>
-            <li><span class="mark mark-hit"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Discount the terminal value back to today</span></li>
-            <li><span class="mark mark-hit"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Sum the pieces to enterprise value</span></li>
-            <li class="is-missed"><span class="mark mark-miss"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Bridge from enterprise value to equity value</span><span class="missed">skipped</span></li>
-            <li class="is-missed"><span class="mark mark-miss"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Divide by diluted shares for the implied price</span><span class="missed">skipped</span></li>
+        <div class="session">
+          <ol class="steps">
+            <li class="step"><span class="step-n">1</span><h3>Think, then say it out loud</h3><p>Interviews are spoken, so practice can be too. A written question gives you a moment to think, then a clock to answer out loud, as you would in the room. Typing always works.</p>
+              <div class="step-shot device device-crop"><picture><source type="image/avif" srcset="img/say-top-360.avif 360w, img/say-top-540.avif 540w, img/say-top-720.avif 720w" sizes="17rem"><source type="image/webp" srcset="img/say-top-360.webp 360w, img/say-top-540.webp 540w, img/say-top-720.webp 720w" sizes="17rem"><img src="img/say-top-720.jpg" width="720" height="736" alt="The answer stage for Why does a DCF use unlevered free cash flow, and why do you discount it at WACC? A clock and the word Listening, with an I&#x27;m done button." loading="lazy" decoding="async"></picture></div></li>
+            <li class="step"><span class="step-n">2</span><h3>Fix what your phone heard</h3><p>Your iPhone turns your words into text on the phone itself; the audio never leaves it and is never saved. Fix any word it got wrong. Only the text is kept, with your answers.</p></li>
+            <li class="step"><span class="step-n">3</span><h3>See the rubric</h3><p>Tick each line of a rubric a person wrote, or let Claude tick it if you have agreed. A wrong answer gets a reason, not a penalty. No hearts, no lives.</p>
+              <div class="step-shot device"><picture><source type="image/avif" srcset="img/heard-checked-360.avif 360w, img/heard-checked-540.avif 540w, img/heard-checked-720.avif 720w" sizes="17rem"><source type="image/webp" srcset="img/heard-checked-360.webp 360w, img/heard-checked-540.webp 540w, img/heard-checked-720.webp 720w" sizes="17rem"><img src="img/heard-checked-720.jpg" width="720" height="1565" alt="The same answer with its first rubric line ticked and the sentence that earned it quoted, under the note: these ticks are automatic and can be wrong." loading="lazy" decoding="async"></picture></div></li>
+            <li class="step"><span class="step-n">4</span><h3>Come back to it later</h3><p>Spaced review brings each idea back before you forget it. Your readiness rises when you answer from memory on later days and drifts when material goes unreviewed.</p></li>
           </ol>
-          <figcaption class="rubric-result">
-            <span class="rubric-score">5 of 7</span>
-            <p>You stopped at enterprise value. Subtract net debt to get to equity value, then divide by diluted shares. Interviewers wait for the per-share number.</p>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="curriculum" id="curriculum">
-      <div class="section-head">
-        <h2>The curriculum is the interview</h2>
-        <p>Nine units, ordered the way recruiting unfolds. Under each one is a question it teaches you to answer cold. The right-hand column is roughly how much of the material the unit holds.</p>
-      </div>
-
-      <table class="ledger">
-        <thead>
-          <tr><th scope="col">Unit</th><th scope="col" class="col-when">When you take it</th><th scope="col" class="col-share">Share of the material</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><div class="unit"><span class="ledger-n">1</span><span class="unit-name">Story and fit</span><span class="ask">Why banking, and why not consulting?</span></div></td><td class="col-when">Freshman fall</td><td class="col-share">10%</td></tr>
-          <tr><td><div class="unit"><span class="ledger-n">2</span><span class="unit-name">Networking and coffee chats<span class="soon">coming</span></span><span class="ask">How do you get fifteen minutes with an analyst when nobody you know works there?</span></div></td><td class="col-when">Freshman spring</td><td class="col-share is-text">skill unit</td></tr>
-          <tr><td><div class="unit"><span class="ledger-n">3</span><span class="unit-name">Accounting and the three statements</span><span class="ask">Depreciation goes up by $10. Walk me through the three statements.</span></div></td><td class="col-when">Freshman spring</td><td class="col-share">25%</td></tr>
-          <tr><td><div class="unit"><span class="ledger-n">4</span><span class="unit-name">Equity value, enterprise value, multiples</span><span class="ask">Why can you not pair equity value with EBITDA?</span></div></td><td class="col-when">Summer after freshman year</td><td class="col-share">15%</td></tr>
-          <tr><td><div class="unit"><span class="ledger-n">5</span><span class="unit-name">Valuation methods and DCF</span><span class="ask">Walk me through a DCF, and tell me where the number is most sensitive.</span></div></td><td class="col-when">Summer after freshman year</td><td class="col-share">25%</td></tr>
-          <tr><td><div class="unit"><span class="ledger-n">6</span><span class="unit-name">Capital structure<span class="soon">coming</span></span><span class="ask">Which is cheaper for a company, debt or equity, and why?</span></div></td><td class="col-when">Sophomore fall</td><td class="col-share">5%</td></tr>
-          <tr><td><div class="unit"><span class="ledger-n">7</span><span class="unit-name">M&amp;A and merger math<span class="soon">coming</span></span><span class="ask">When is an all-stock deal accretive?</span></div></td><td class="col-when">Sophomore fall</td><td class="col-share">10%</td></tr>
-          <tr><td><div class="unit"><span class="ledger-n">8</span><span class="unit-name">LBO, for the elite-boutique track<span class="soon">coming</span></span><span class="ask">What makes a company a good LBO candidate?</span></div></td><td class="col-when">September of sophomore year</td><td class="col-share">10%</td></tr>
-          <tr><td><div class="unit"><span class="ledger-n">9</span><span class="unit-name">Markets, deals, and the stock pitch<span class="soon">coming</span></span><span class="ask">Tell me about a deal you have been following.</span></div></td><td class="col-when">All the way through</td><td class="col-share">5 to 10%</td></tr>
-        </tbody>
-      </table>
-      <p class="fine">Every question, rubric, and explanation is written or approved by a person before it ships.</p>
-    </section>
-
-
-
-    <section class="left-out" id="left-out">
-      <div class="section-head">
-        <h2>What we left out on purpose</h2>
-      </div>
-      <dl class="omissions">
-        <div><dt>Hearts, lives, and keys</dt><dd>You are preparing for an interview, not feeding a mascot. A wrong answer costs you nothing except the thirty seconds it takes to read why.</dd></div>
-        <div><dt>Unbounded points</dt><dd>A streak tells you that you showed up. The readiness score tells you whether it is working. Neither inflates forever, so neither becomes the point.</dd></div>
-        <div><dt>Machine-written questions</dt><dd>Interviewers can smell a generated question, and so can you. Nothing reaches you until a person has written or approved it, and it reads like a second-year analyst talking you through it.</dd></div>
-        <div><dt>A lifetime license</dt><dd>Recruiting is a season. You pay month to month, and when yours is over you cancel. We will never sell a lifetime license.</dd></div>
-      </dl>
-    </section>
-
-    <section class="pricing" id="pricing">
-      <div class="inner">
-      <div class="section-head">
-        <h2>Pricing</h2>
-      </div>
-      <div class="plans">
-        <div class="plan">
-          <h3>Free for two weeks</h3>
-          <p class="price"><span class="price-num">14 days</span><span class="price-unit">of the full app</span></p>
-          <p>Everything, not a sample: every shipped unit, spoken grading, readiness and your deadline calendar. Long enough to finish the three statements and record your first walk-through.</p>
-        </div>
-        <div class="plan plan-pass">
-          <h3>Then one monthly plan</h3>
-          <p class="price"><span class="price-num">Monthly</span><span class="price-unit">cancel any time</span></p>
-          <p>One plan with everything, billed through the App Store. Recruiting is a season, so when yours is over, cancel. We will post the price here before launch.</p>
+          <div class="device session-device" aria-hidden="true">
+            <div class="screens">
+            <picture class="screen screen-1"><source type="image/avif" srcset="img/say-360.avif 360w, img/say-540.avif 540w, img/say-720.avif 720w" sizes="(min-width: 961px) 304px, 1px"><source type="image/webp" srcset="img/say-360.webp 360w, img/say-540.webp 540w, img/say-720.webp 720w" sizes="(min-width: 961px) 304px, 1px"><img src="img/say-720.jpg" width="720" height="1565" alt="" loading="lazy" decoding="async"></picture>
+            <picture class="screen screen-2"><source type="image/avif" srcset="img/heard-360.avif 360w, img/heard-540.avif 540w, img/heard-720.avif 720w" sizes="(min-width: 961px) 304px, 1px"><source type="image/webp" srcset="img/heard-360.webp 360w, img/heard-540.webp 540w, img/heard-720.webp 720w" sizes="(min-width: 961px) 304px, 1px"><img src="img/heard-720.jpg" width="720" height="1565" alt="" loading="lazy" decoding="async"></picture>
+            <picture class="screen screen-3"><source type="image/avif" srcset="img/heard-checked-360.avif 360w, img/heard-checked-540.avif 540w, img/heard-checked-720.avif 720w" sizes="(min-width: 961px) 304px, 1px"><source type="image/webp" srcset="img/heard-checked-360.webp 360w, img/heard-checked-540.webp 540w, img/heard-checked-720.webp 720w" sizes="(min-width: 961px) 304px, 1px"><img src="img/heard-checked-720.jpg" width="720" height="1565" alt="" loading="lazy" decoding="async"></picture>
+            <picture class="screen screen-4"><source type="image/avif" srcset="img/review-360.avif 360w, img/review-540.avif 540w, img/review-720.avif 720w" sizes="(min-width: 961px) 304px, 1px"><source type="image/webp" srcset="img/review-360.webp 360w, img/review-540.webp 540w, img/review-720.webp 720w" sizes="(min-width: 961px) 304px, 1px"><img src="img/review-720.jpg" width="720" height="1565" alt="" loading="lazy" decoding="async"></picture>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
+
+    <section class="band" id="covers" aria-labelledby="covers-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="covers-title">What it covers</h2>
+          <p>The app&rsquo;s ten units and their lesson counts: 233 lessons and 3,011 questions in all. Under each unit is a question it teaches you to answer cold, and beside it when it fits the recruiting year.</p>
+        </div>
+        <table class="ledger">
+          <caption class="visually-hidden">The ten units, when to take each, and how many lessons it has</caption>
+          <thead><tr><th scope="col" colspan="2">Unit</th><th scope="col" class="when">When to take it</th><th scope="col" class="count">Lessons</th></tr></thead>
+          <tbody>
+            <tr><td class="n">1</td><td><span class="unit">Story and fit</span><span class="ask">&ldquo;Why banking, and why not consulting?&rdquo;</span></td><td class="when">Freshman fall</td><td class="count">26</td></tr>
+            <tr><td class="n">2</td><td><span class="unit">Networking and coffee chats</span><span class="ask">&ldquo;How do you get fifteen minutes with an analyst when nobody you know works there?&rdquo;</span></td><td class="when">Freshman spring</td><td class="count">12</td></tr>
+            <tr><td class="n">3</td><td><span class="unit">Accounting and the three statements</span><span class="ask">&ldquo;Depreciation goes up by $10. Walk me through the three statements.&rdquo;</span></td><td class="when">Freshman spring</td><td class="count">37</td></tr>
+            <tr><td class="n">4</td><td><span class="unit">Equity value, enterprise value, multiples</span><span class="ask">&ldquo;Why can you not pair equity value with EBITDA?&rdquo;</span></td><td class="when">Summer after freshman year</td><td class="count">29</td></tr>
+            <tr><td class="n">5</td><td><span class="unit">Valuation methods and DCF</span><span class="ask">&ldquo;Walk me through a DCF, and tell me where the number is most sensitive.&rdquo;</span></td><td class="when">Summer after freshman year</td><td class="count">36</td></tr>
+            <tr><td class="n">6</td><td><span class="unit">Capital structure</span><span class="ask">&ldquo;Which is cheaper for a company, debt or equity, and why?&rdquo;</span></td><td class="when">Sophomore fall</td><td class="count">19</td></tr>
+            <tr><td class="n">7</td><td><span class="unit">M&amp;A and merger math</span><span class="ask">&ldquo;When is an all-stock deal accretive?&rdquo;</span></td><td class="when">Sophomore fall</td><td class="count">19</td></tr>
+            <tr><td class="n">8</td><td><span class="unit">LBO, for the elite-boutique track</span><span class="ask">&ldquo;What makes a company a good LBO candidate?&rdquo;</span></td><td class="when">September of sophomore year</td><td class="count">20</td></tr>
+            <tr><td class="n">9</td><td><span class="unit">Markets, deals and the stock pitch</span><span class="ask">&ldquo;Tell me about a deal you have been following.&rdquo;</span></td><td class="when">All the way through</td><td class="count">18</td></tr>
+            <tr><td class="n">10</td><td><span class="unit">Industry valuation</span><span class="ask">&ldquo;Why can't you use enterprise value or a standard DCF for a bank, and what do you do instead?&rdquo;</span></td><td class="when">Sophomore fall</td><td class="count">17</td></tr>
+          </tbody>
+          <tfoot><tr><td class="n"></td><td>Ten units</td><td class="when"></td><td class="count">233</td></tr></tfoot>
+        </table>
+        <ul class="also">
+          <li><strong>Mock interviews</strong>Six first-round questions in one sitting.</li>
+          <li><strong>A story bank</strong>Your behavioral answers, written once and kept in one place.</li>
+          <li><strong>Recruiting deadlines</strong>A calendar of 46 deadlines. Follow the firms you want.</li>
+          <li><strong>Written by people</strong>Every question, rubric and explanation is written or approved by a person before it ships.</li>
+        </ul>
       </div>
     </section>
 
-
-    <section class="faq" id="faq">
-      <div class="section-head">
-        <h2>Common questions</h2>
+    <section id="briefing" aria-labelledby="briefing-title">
+      <div class="wrap split split-text">
+        <div class="head">
+          <h2 id="briefing-title">Markets this week</h2>
+          <p>Interviewers ask what is happening in markets and which deal you have been following, to hear whether you read the news like someone who wants the job.</p>
+          <p>The weekly briefing gives you the few facts worth saying, each with the date it was true and where it came from.</p>
+        </div>
+        <ul class="briefing-list" aria-label="What a briefing covers">
+          <li><strong>The Fed</strong><span>Target range, last decision, next meeting</span></li>
+          <li><strong>The curve</strong><span>2-year, 10-year, 2s10s</span></li>
+          <li><strong>Credit</strong><span>Investment-grade and high-yield spreads</span></li>
+          <li><strong>Equities</strong><span>S&amp;P 500, forward P/E, earnings, VIX</span></li>
+          <li><strong>Macro</strong><span>CPI, PPI, payrolls, GDP</span></li>
+        </ul>
       </div>
-      <dl class="qa">
-        <div><dt>I have no finance background. Is that a problem?</dt><dd>No. Unit 1 starts with how a bank makes money and what an analyst actually does all day. The three statements are taught from zero in Unit 3. Nothing assumes you have taken accounting.</dd></div>
-        <div><dt>I am already a sophomore. Is it too late?</dt><dd>No, but the pace changes. Put in your deadlines and the app tells you how many lessons a day get you there. For most sophomores starting in the fall, that is two to three.</dd></div>
-        <div><dt>Does it cover the behavioral side?</dt><dd>Yes. Unit 1 is your story, why banking, and the fit questions, with spoken practice for each. Technicals are most of the course because they are most of the interview.</dd></div>
-        <div><dt>How long is a lesson, honestly?</dt><dd>Three to five minutes, plus a two-minute review most days. The app shows the time before you start and does not pad it.</dd></div>
-        <div><dt>Is there an Android version?</dt><dd>Not yet. BoutiqueIQ is iPhone first, with Android after launch.</dd></div>
-        <div><dt>What is in the free trial?</dt><dd>Everything. Two weeks of the full app, including spoken grading. After that it is one monthly plan, cancelled any time from the App Store.</dd></div>
-      </dl>
     </section>
 
-    <section class="get" id="get">
-      <div class="get-inner">
-        <h2>Four minutes a day, starting whenever you are.</h2>
-        <p>BoutiqueIQ is coming to the App Store soon. Leave your email and we will reach out to set up a short call, hear where you are in recruiting, and get you a TestFlight invite as beta seats open.</p>
-        <form class="signup" action="https://formspree.io/f/xgaappbd" method="post">
-          <input type="hidden" name="_subject" value="BoutiqueIQ invite request">
-          <input type="hidden" name="_next" value="https://patricko37.github.io/boutiqueiq-site/?invited=1#get">
-          <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label for="email" class="visually-hidden">Email address</label>
-          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@school.edu" required>
-          <label for="interest" class="visually-hidden">What are you interested in? Optional.</label>
-          <textarea id="interest" name="interest" rows="2" maxlength="500" placeholder="Optional: what are you most interested in? Technicals, the behavioral side, a firm you are targeting."></textarea>
-          <button class="button" type="submit">Request an invite</button>
-        </form>
-        <p class="fine signup-note" role="status">iPhone only for now. We will only use your address to reach you about the call and your invite.</p>
+    <section class="band" id="price" aria-labelledby="price-title">
+      <div class="wrap price-grid">
+        <div class="head">
+          <h2 id="price-title">Price</h2>
+          <p>One subscription, billed by Apple. No lifetime license: recruiting is a season, so you pay month to month and cancel when yours is over.</p>
+        </div>
+        <div>
+        <dl class="price">
+          <div><dt>Some lessons</dt><dd>Free</dd><dd class="sub">Try them without subscribing.</dd></div>
+          <div><dt>The first two weeks</dt><dd>Free</dd><dd class="sub">The full app, for new subscribers.</dd></div>
+          <div><dt>After that</dt><dd><span class="num">$14.99</span> a month</dd><dd class="sub">Charged to your Apple Account each month until you cancel. Cancel at least 24 hours before a period ends to stop the next charge.</dd></div>
+        </dl>
+        <p class="fine price-note">Cancel any time in the iPhone Settings app: tap your name, then Subscriptions. Deleting your BoutiqueIQ account does not cancel the subscription. BoutiqueIQ is for adults 18 and over.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions" aria-labelledby="questions-title">
+      <div class="wrap">
+        <div class="head"><h2 id="questions-title">Questions</h2></div>
+        <div class="qa">
+          <details><summary>Who checks my answers, and what is sent?</summary><div><p>You do, by ticking the rubric. If you are signed in and subscribed and you have agreed, you can tap Tick from my words and Claude, an AI model made by Anthropic, ticks it instead.</p><p>Only then is anything sent: the question, its rubric and model answer, and the text of your answer. Your name and email are not. The check is automated and can be wrong, so every tick stays yours to change.</p></div></details>
+          <details><summary>Does my voice leave my phone?</summary><div><p>No. Your iPhone turns speech into text on the phone itself, and the audio is never sent or saved. The text is saved with your answers, like anything you type.</p></div></details>
+          <details><summary>How do I cancel?</summary><div><p>In the iPhone Settings app, tap your name, then Subscriptions, then BoutiqueIQ. Cancel at least 24 hours before the current period ends; you keep access until it does. Deleting your BoutiqueIQ account does not cancel the subscription.</p></div></details>
+          <details><summary>Which iPhones does it run on?</summary><div><p>iPhones on iOS 16.4 or later. Speaking your answers needs an iPhone that can recognise speech on the phone itself; where it cannot, you type, and everything else works the same.</p></div></details>
+          <details><summary>I have no finance background. Is that a problem?</summary><div><p>No. Unit 1 starts with the recruiting year and your story, and the three statements are taught from zero in Unit 3.</p></div></details>
+          <details><summary>Is it affiliated with any bank?</summary><div><p>No. BoutiqueIQ is not affiliated with, endorsed by or sponsored by any bank or firm named in the app. The names describe real recruiting processes and questions.</p></div></details>
+          <details><summary>Who makes it?</summary><div><p>BoutiqueIQ LLC, in Old Greenwich, Connecticut. Write to <a href="mailto:support@appboutiqueiq.com">support@appboutiqueiq.com</a> and a person reads it. The <a href="support.html">support page</a> covers cancelling, refunds and deleting your data.</p></div></details>
+        </div>
       </div>
     </section>
 
   </main>
 
   <footer class="foot">
-    <span class="wordmark">BoutiqueIQ</span>
-    <nav aria-label="Footer">
-      <a href="#lesson">How a lesson goes</a>
-      <a href="#curriculum">Curriculum</a>
-      <a href="#pricing">Pricing</a>
-      <a href="mailto:odonohuev.p@appboutiqueiq.com">Contact</a>
-    </nav>
-    <span class="fine">&copy; 2026 BoutiqueIQ. Not affiliated with any bank named in the app.</span>
+    <div class="close">
+      <p class="close-line">Ten minutes a day, starting whenever you are.</p>
+      <div class="close-actions">
+        <a class="button button-primary" href="#try" data-try-link>Try a question first</a>
+        <p class="store" data-app-store>Coming to the App Store</p>
+      </div>
+    </div>
+    <div class="foot-inner">
+      <a class="wordmark" href="./">BoutiqueIQ</a>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+        <a href="mailto:support@appboutiqueiq.com">support@appboutiqueiq.com</a>
+      </nav>
+      <p class="fine">&copy; 2026 BoutiqueIQ LLC, 10 Hendrie Drive, Old Greenwich, CT 06870. Not affiliated with any bank or firm named in the app.</p>
+    </div>
   </footer>
 
   <script src="main.js" defer></script>
