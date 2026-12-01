@@ -2,37 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!--
-    DRAFT: needs a lawyer's read. This is drafting for the owner's and a lawyer's review, not legal advice.
-
-    Written 30 November 2026 from the code at eb2836c3 (docs/store/app-privacy.md maps each statement
-    to the code). Entity and address supplied by the owner on 30 November 2026
-    (BoutiqueIQ LLC, 10 Hendrie Drive, Old Greenwich, CT 06870). Effective date December 1, 2026 (owner, 30 November 2026). No bracketed fill-ins remain.
-    Retention periods, processing regions and the PostHog and Sentry IP settings were verified from
-    each vendor's own pages and supplied by the coordinator on 30 November 2026: PostHog events one
-    year (free plan), Sentry up to 90 days, Supabase Pro logs 7 days and daily backups 7 days;
-    Supabase AWS us-east-1, PostHog US Cloud, Sentry US (ingest.us.sentry.io). Resend's and Expo's
-    regions were not part of that check, so the page names no region for them.
-
-    Statements that are true only once planned work ships (remove or change them if it does not):
-      - The mail provider (Resend): true once custom SMTP is set (plan HO5); until then Supabase sends.
-      - Expo: true once over-the-air updates are configured (plan BD4); app.json has no updates block today.
-    Built since: the Declared Age Range check behind "In some US states the App Store shares an age
-    range with apps ..." (the second paragraph under "Who the app is for"; src/features/age).
-    Owner decisions, confirmed 30 November 2026:
-      - The subscription ledger outlives deletion (D-9) and this policy names it.
-      - The export includes the subscription record: the entitlements row (already exported) and a
-        top-level `subscriptions` list (period, active, expires_at, signed_at, updated_at per record)
-        from the ledger rows naming the account (D-17). That export-data change is written but not
-        deployed; until it is, "Download my data" leaves the list out. Do not publish this page
-        before that function is deployed.
-      - Crash reports carry no account id (built: src/services/crash-scrub.ts:44).
-    Added 2026-11-30 (launch-speech-1, for the owner to approve): "Answering out loud" under
-    "Checking your written answers", for spoken answers in 1.0 (D-3 reversed): audio processed on the
-    phone, never saved or sent; the transcript kept as the answer.
-    The two lines quoted under "Checking your written answers" must stay word for word the consent
-    sheet's (content/microcopy/en.yaml:105-106); change both together.
-  -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>BoutiqueIQ privacy policy</title>
   <meta name="description" content="What BoutiqueIQ collects, why, who helps us run it, and how to download or delete your data.">
@@ -102,8 +71,8 @@
 
       <h2 id="short">The short version</h2>
       <ul>
-        <li>You can use the app without an account. Your progress then stays on your phone.</li>
-        <li>With an account, we keep your email address and your progress, answers and stories so they follow you to another phone.</li>
+        <li>You need an account to use the app. You can make one with Apple, with Google or with your email address. Until you make it, your answers stay on your phone; when you make it, they are saved to your account.</li>
+        <li>With an account, we keep your email address, your name if Apple or Google gives it to us, and your progress, answers and stories so they follow you to another phone.</li>
         <li>If you agree, the text of a written answer is sent to Anthropic's Claude to check it. Your name and email are not sent with it.</li>
         <li>We collect usage statistics and crash reports to fix and improve the app. You can turn usage statistics off in Settings. Crash reports carry no account.</li>
         <li>We do not sell your data, show ads, or track you across other companies' apps or websites.</li>
@@ -115,14 +84,14 @@
       <p>In some US states the App Store shares an age range with apps. Where it does, the app uses it only on your phone to decide whether the app can be used. We do not store it on our servers or share it with anyone.</p>
 
       <h2 id="collect">What we collect and why</h2>
-      <h3>If you use the app without an account</h3>
-      <p>Your lessons, answers, stories and settings are stored on your phone and do not leave it, except for the usage statistics and crash reports described below.</p>
-      <h3>If you make an account</h3>
-      <p>You sign in with your email address and a six-digit code we email you. To run your account we keep:</p>
+      <h3>Before you make an account</h3>
+      <p>The answers you give before you make your account, such as your onboarding answers, are stored on your phone and do not leave it, except for the usage statistics and crash reports described below. When you make your account, they are saved to it.</p>
+      <h3>Your account</h3>
+      <p>You sign in with Apple, with Google (in your phone's browser), or with your email address and a six-digit code or a link we email you. If you use Sign in with Apple and choose to hide your email, we receive an address Apple creates that forwards to you. To run your account we keep:</p>
       <ul>
-        <li><strong>Your email address</strong> and an account number we assign.</li>
+        <li><strong>Your email address</strong>, an account number we assign, the account number Apple or Google uses for you if you sign in with them, and your name if Apple or Google gives it to us. Google also gives us a link to your Google profile picture; we do not use it.</li>
         <li><strong>Your onboarding answers</strong>: graduating class year, the kind of firm and group you are aiming for, and your starting background.</li>
-        <li><strong>Your study record</strong>: each answer you give (the choice or number, and the text of written answers), whether it was right, how long it took, the lessons and reviews you finished, what you have mastered and when it is due for review, your readiness by day, your streak, the recruiting deadlines you follow and the titles of any you add yourself.</li>
+        <li><strong>Your study record</strong>: each answer you give (the choice or number, the text of written answers, and the text of spoken answers but never the audio), whether it was right, for written and spoken answers which parts of the model answer it covered and, if Claude checked it, which Claude model did, how long it took, a summary for each interview question of how often you have got it right or wrong, the lessons and reviews you finished, what you have mastered and when it is due for review, your readiness by day, your streak, the recruiting deadlines you follow and the titles of any you add yourself.</li>
         <li><strong>Your story bank</strong>: the text of the stories you write.</li>
         <li><strong>Your choices</strong>: whether you agreed to have answers checked, and when.</li>
         <li><strong>Your subscription record</strong> (see below) and how many answers were checked each day, so we can apply the daily limit.</li>
@@ -133,7 +102,7 @@
       <h2 id="checking">Checking your written answers</h2>
       <p>Some questions ask for a written answer. If you are signed in and subscribed, the app can have Claude, an AI model made by Anthropic, tick which parts of the model answer you covered. It asks first, and you can change your answer any time in Settings under "Have Claude check my answers". The request to you says:</p>
       <p class="quote-block">We send Anthropic the question and the text of your answer.<br>We don’t send your name or email with it.</p>
-      <p>Each check sends Anthropic the question as you saw it, the marking guide and model answer for it, and your text. Our server function that sends it does not keep your text or the result; the answer and your ticks are saved with your study record like any other answer. Anthropic's commercial terms say it may not train its models on this content, and it deletes API inputs and outputs within 30 days by default, with the exceptions listed in <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</p>
+      <p>Each check sends Anthropic the question as you saw it, the marking guide and model answer for it, and your text. Our server function that sends it keeps nothing: not your text and not the result. The app then saves your answer, the result point by point and which Claude model checked it to your own account, with your study record like any other answer. Anthropic's commercial terms say it may not train its models on this content, and it deletes API inputs and outputs within 30 days by default, with the exceptions listed in <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</p>
       <p>The check is automated and can be wrong. Every tick is yours to change.</p>
       <p id="speaking"><strong>Answering out loud.</strong> If you allow the microphone, the app listens while you answer and your iPhone turns your words into text on the phone itself. The audio is never saved, and never sent to us, to Anthropic or to anyone else; only the text is kept, as your answer, and it is sent for checking only as described above. You can turn spoken answers off in Settings under "Spoken answers", or turn off the microphone for BoutiqueIQ in the iPhone Settings app.</p>
 
@@ -153,14 +122,16 @@
         <tbody>
           <tr><td>Supabase</td><td>Our database, sign-in and server functions</td><td>Your account and everything synced to it; request logs with IP addresses</td></tr>
           <tr><td>Anthropic</td><td>Checks written answers, if you agree</td><td>The question, marking guide, model answer and your text; no name or email</td></tr>
-          <tr><td>Resend</td><td>Sends the sign-in email</td><td>Your email address and the code</td></tr>
+          <tr><td>Resend</td><td>Sends the sign-in email</td><td>Your email address and the code or link</td></tr>
           <tr><td>PostHog</td><td>Usage statistics</td><td>The events above and your account number after sign-in; set to discard the IP address</td></tr>
           <tr><td>Sentry</td><td>Crash reports</td><td>The crash reports above; set not to store the IP address</td></tr>
           <tr><td>Expo</td><td>Delivers app updates</td><td>Update requests from the app and their IP address</td></tr>
+          <tr><td>Apple</td><td>Sign in with Apple, if you choose it</td><td>Your sign-in, so it can confirm who you are and give us your email address (or an address that forwards to it), the account number it uses for you and, the first time, your name; when you delete your account, our request to remove this app's access</td></tr>
+          <tr><td>Google</td><td>Sign in with Google, if you choose it</td><td>Your sign-in in your phone's browser, so it can confirm who you are and give us your email address, name, the account number it uses for you and a link to your profile picture</td></tr>
           <tr><td>Apple</td><td>The App Store, payment, refunds, Ask to Buy</td><td>Your purchases, under Apple's own privacy policy</td></tr>
         </tbody>
       </table>
-      <p>Supabase runs our database, sign-in and server functions in the United States (Amazon Web Services, us-east-1). PostHog and Sentry keep our data in their United States regions. Anthropic is a company based in the United States. Apple handles purchases as its own privacy policy describes. We may also disclose information if the law requires it, to protect people's safety, or as part of a sale or reorganisation of our business, in which case this policy continues to apply to it.</p>
+      <p>Supabase runs our database, sign-in and server functions in the United States (Amazon Web Services, us-east-1). PostHog and Sentry keep our data in their United States regions. Anthropic is a company based in the United States. Apple handles purchases and Sign in with Apple, and Google handles Sign in with Google, as their own privacy policies describe. We may also disclose information if the law requires it, to protect people's safety, or as part of a sale or reorganisation of our business, in which case this policy continues to apply to it.</p>
 
       <h2 id="keep">How long we keep it</h2>
       <ul>
@@ -174,16 +145,16 @@
       </ul>
 
       <h2 id="delete">Downloading and deleting your data</h2>
-      <p><strong>Download my data</strong> (Profile, Settings) gives you one file with your account number, your email address, and your onboarding answers, study record, story bank, consent choices, the subscription record on your account, and a list of the subscription status records that name your account, each with whether it is a trial or paid, whether it is active, when it expires, when Apple signed it and when we last updated it.</p>
-      <p><strong>Delete account</strong> (Profile, Settings) deletes your account at once. Your email address, onboarding answers, study record, stories, choices, the subscription record on your account and your daily check counts are removed from our database, and the app removes them from your phone. What is not removed straight away: database backups (up to 7 days), answers Anthropic is still holding (up to 30 days), server and sign-in logs (7 days), the subscription status record without your account number, usage statistics and crash reports. Deleting your account does not cancel an App Store subscription: cancel it in the iPhone Settings app, under your name, then Subscriptions.</p>
-      <p>If you cannot sign in, email us from the address on the account and we will delete it. <strong>Erase this phone's progress</strong> (Settings, when signed out) clears what is stored on the phone only.</p>
+      <p><strong>Download my data</strong> (Profile, Settings) gives you one file with your account number, your email address, your name if Apple or Google gave it to us, and your onboarding answers, study record (including the point-by-point result of each checked answer and which model checked it), the summary for each interview question, story bank, consent choices, the subscription record on your account, and a list of the subscription status records that name your account, each with whether it is a trial or paid, whether it is active, when it expires, when Apple signed it and when we last updated it.</p>
+      <p><strong>Delete account</strong> (Profile, Settings) deletes your account at once. If you signed in with Apple, the app first asks you to confirm with Apple, so that we can ask Apple to remove this app's access. If you signed in with Google, the app cannot remove its access from your Google Account: deleting deletes your account with us, and you can remove BoutiqueIQ yourself in your Google Account settings, under Third-party apps and services. Your email address, your name, onboarding answers, study record (with the results of checked answers), the summary for each interview question, stories, choices, the subscription record on your account and your daily check counts are removed from our database, and the app removes them from your phone. What is not removed straight away: database backups (up to 7 days), answers Anthropic is still holding (up to 30 days), server and sign-in logs (7 days), the subscription status record without your account number, usage statistics and crash reports. Deleting your account does not cancel an App Store subscription: cancel it in the iPhone Settings app, under your name, then Subscriptions.</p>
+      <p>Before you make an account, the last onboarding step, Create your account, also offers <strong>Erase this phone's progress</strong>. It clears what is stored on the phone only; accounts on our servers are not touched.</p>
+      <p>If you cannot sign in, email us from the address on the account and we will delete it. If you used Sign in with Apple with a hidden address, write from any address and tell us; we will confirm through the hidden address.</p>
 
       <h2 id="choices">Your choices</h2>
       <ul>
         <li><strong>Have Claude check my answers</strong> (Settings): off means nothing you write is sent to Anthropic; you tick your own answers.</li>
         <li><strong>Share usage data</strong> (Settings): off means no usage statistics leave this phone.</li>
         <li><strong>Reminders</strong> (Profile) and iPhone notification settings.</li>
-        <li>Using the app without an account keeps your study record on your phone.</li>
       </ul>
 
       <h2 id="website">This website</h2>
