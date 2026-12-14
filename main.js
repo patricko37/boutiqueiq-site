@@ -7,7 +7,7 @@ var APP_STORE_URL = "";
 
 (function () {
   if (!APP_STORE_URL) return;
-  // The store link becomes the one brass action; "Try a question first" steps back to a link.
+  // The store link becomes the one brass action; "Try a Question First" steps back to a link.
   Array.prototype.forEach.call(document.querySelectorAll("[data-try-link]"), function (el) {
     el.className = "text-link";
   });
@@ -48,7 +48,7 @@ var APP_STORE_URL = "";
   sections.forEach(function (el) { io.observe(el); });
 })();
 
-// Answer one: the model answer and the ticks stay hidden until asked for. Without this script
+// Answer One: the model answer and the ticks stay hidden until asked for. Without this script
 // they simply show.
 (function () {
   var section = document.querySelector(".try");
@@ -59,7 +59,7 @@ var APP_STORE_URL = "";
     section.classList.toggle("is-closed", !open);
     section.classList.toggle("is-open", open);
     button.setAttribute("aria-expanded", String(open));
-    button.textContent = open ? "Hide the model answer" : "Show the model answer";
+    button.textContent = open ? "Hide the Model Answer" : "Show the Model Answer";
     if (status) status.textContent = open ? "Model answer shown. All five rubric lines ticked, 11 of 11." : "";
   }
   section.classList.add("is-closed");
